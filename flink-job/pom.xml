@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>org.example</groupId>
+    <artifactId>flink-job</artifactId>
+    <version>1.0-SNAPSHOT</version>
+
+    <properties>
+        <!-- The flink:2.2 Docker image runs Java 17, so the job must be compiled for 17 -->
+        <maven.compiler.release>17</maven.compiler.release>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <!-- Must match the cluster image (flink:2.2) -->
+        <flink.version>2.2.1</flink.version>
+    </properties>
+
+    <!-- All dependencies are 'provided': the cluster already has Flink itself, and the
+         Kafka + HTTP connector jars are mounted into /opt/flink/lib by docker-compose. -->
+    <dependencies>
+        <!-- Core Flink Java API -->
+        <dependency>
+            <groupId>org.apache.flink</groupId>
+            <artifactId>flink-streaming-java</artifactId>
+            <version>${flink.version}</version>
+            <scope>provided</scope>
+        </dependency>
+
+        <!-- Async sink base used by the HTTP sink (bundled in the cluster's flink-connector-files jar) -->
+        <dependency>
+            <groupId>org.apache.flink</groupId>
+            <artifactId>flink-connector-base</artifactId>
+            <version>${flink.version}</version>
+            <scope>provided</scope>
+        </dependency>
+
+        <!-- Kafka Connector: compile against the SQL (shaded) jar the cluster actually runs, so
+             Kafka client types resolve to org.apache.flink.kafka.shaded.* at runtime -->
+        <dependency>
+            <groupId>org.apache.flink</groupId>
+            <artifactId>flink-sql-connector-kafka</artifactId>
+            <version>5.0.0-2.2</version>
+            <scope>provided</scope>
+        </dependency>
+
+        <!-- Official Apache HTTP Connector (same jar that is mounted into the cluster) -->
+        <dependency>
+            <groupId>org.apache.flink</groupId>
+            <artifactId>flink-connector-http</artifactId>
+            <version>1.0.0-2.2</version>
+            <scope>provided</scope>
+        </dependency>
+    </dependencies>
+
+</project>

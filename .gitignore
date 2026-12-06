@@ -1,0 +1,6 @@
+target/
+connectors/*.jar
+.idea/
+*.iml
+.vscode/
+.DS_Store

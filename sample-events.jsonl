@@ -1,0 +1,5 @@
+{"paymentId": "PAY-1234", "amount": 150.00, "currency": "USD", "businessUnit": "bgotaxiprebooked"}
+{"paymentId": "PAY-2001", "amount": 42.50, "currency": "GBP", "businessUnit": "bgofood"}
+{"paymentId": "PAY-4444", "amount": 100.00, "currency": "USD", "businessUnit": "bgotaxiprebooked"}
+this is not json and gets dropped by the filter
+{"paymentId": "PAY-5150", "amount": 9.99, "currency": "EUR", "businessUnit": "bgotaxiprebooked"}
